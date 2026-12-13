@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import LineariteSansCoefficient from '@/exercices/college/6eme/Ex_35_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "La linéarité, sans calculer le coefficient",
+  description: "Doubler, tripler, additionner deux colonnes connues",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <LineariteSansCoefficient client:load />
+  </main>
+</LeconLayout>

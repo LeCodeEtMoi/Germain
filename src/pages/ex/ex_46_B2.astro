@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import TesterLaPrimalite from '@/exercices/superieur/but2/Ex_46_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Tester la primalité par divisions successives",
+  description: "S’arrêter à la racine carrée, et les règles de 7 et de 11",
+  chapitre: "Primalité et factorisation",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <TesterLaPrimalite client:load />
+  </main>
+</LeconLayout>

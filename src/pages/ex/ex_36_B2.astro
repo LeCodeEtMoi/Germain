@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import MecaniqueDeRsa from '@/exercices/superieur/but2/Ex_36_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "La mécanique de RSA, en petit",
+  description: "Pourquoi élever à la puissance e puis d redonne le nombre de départ",
+  chapitre: "Théorème d'Euler",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <MecaniqueDeRsa client:load />
+  </main>
+</LeconLayout>

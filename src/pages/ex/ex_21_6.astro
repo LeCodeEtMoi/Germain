@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import LireUneFraction from '@/exercices/college/6eme/Ex_21_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Lire une fraction sur une figure",
+  description: "Compte les parts d’une unité, même quand la fraction dépasse 1",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <LireUneFraction client:load />
+  </main>
+</LeconLayout>

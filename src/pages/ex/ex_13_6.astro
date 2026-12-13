@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import MultiplierDeuxDecimaux from '@/exercices/college/6eme/Ex_13_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Multiplier deux nombres décimaux",
+  description: "Les décimales des deux facteurs s’additionnent dans le produit",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <MultiplierDeuxDecimaux client:load />
+  </main>
+</LeconLayout>

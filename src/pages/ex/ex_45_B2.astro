@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import GenerateurEtLogarithmeDiscret from '@/exercices/superieur/but2/Ex_45_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Vérifier un générateur, mesurer l'attaque",
+  description: "Le critère par les facteurs de p − 1, et le coût du logarithme discret",
+  chapitre: "Générateurs et Diffie-Hellman",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <GenerateurEtLogarithmeDiscret client:load />
+  </main>
+</LeconLayout>

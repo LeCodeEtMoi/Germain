@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ProblemesDivisionEuclidienne from '@/exercices/college/6eme/Ex_16_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Problèmes de division : que faire du reste ?",
+  description: "Un car de plus, un paquet complet ou ce qui reste : à toi de choisir",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ProblemesDivisionEuclidienne client:load />
+  </main>
+</LeconLayout>

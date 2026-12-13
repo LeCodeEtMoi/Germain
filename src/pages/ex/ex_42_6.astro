@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import TableauADoubleEntree from '@/exercices/college/6eme/Ex_42_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Le tableau à double entrée",
+  description: "Lire une case au croisement, puis totaliser lignes et colonnes",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <TableauADoubleEntree client:load />
+  </main>
+</LeconLayout>

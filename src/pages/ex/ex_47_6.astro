@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import LireDesCoordonnees from '@/exercices/college/6eme/Ex_47_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Lire des coordonnées dans un repère",
+  description: "L’abscisse d’abord, l’ordonnée ensuite — et jamais l’inverse",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <LireDesCoordonnees client:load />
+  </main>
+</LeconLayout>

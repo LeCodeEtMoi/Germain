@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import DivisionEuclidienne from '@/exercices/college/6eme/Ex_15_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Division euclidienne : quotient et reste",
+  description: "Trouve le quotient, le reste, et vérifie avec l’égalité de la division",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <DivisionEuclidienne client:load />
+  </main>
+</LeconLayout>

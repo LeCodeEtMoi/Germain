@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import DiffieHellman from '@/exercices/superieur/but2/Ex_44_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "L'échange de clés de Diffie-Hellman",
+  description: "Un secret commun sans jamais l'avoir transmis",
+  chapitre: "Générateurs et Diffie-Hellman",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <DiffieHellman client:load />
+  </main>
+</LeconLayout>

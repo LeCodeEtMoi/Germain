@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import AdditionnerDesFractions from '@/exercices/college/6eme/Ex_28_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Additionner et soustraire des fractions",
+  description: "Même dénominateur : on additionne les numérateurs, et eux seuls",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <AdditionnerDesFractions client:load />
+  </main>
+</LeconLayout>

@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import MultiplierDecimalEntier from '@/exercices/college/6eme/Ex_12_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Multiplier un décimal par un entier",
+  description: "Oublie la virgule, multiplie, puis replace-la au bon rang",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <MultiplierDecimalEntier client:load />
+  </main>
+</LeconLayout>

@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ProblemeDeProportionnalite from '@/exercices/college/6eme/Ex_40_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Un problème en plusieurs étapes",
+  description: "Prix unitaire, commande, remise en pourcentage, prix à payer",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ProblemeDeProportionnalite client:load />
+  </main>
+</LeconLayout>

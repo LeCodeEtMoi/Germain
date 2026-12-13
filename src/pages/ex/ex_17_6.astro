@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import PrioritesOperatoires from '@/exercices/college/6eme/Ex_17_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Priorités opératoires",
+  description: "Parenthèses, puis multiplications, puis additions : l’ordre des calculs",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <PrioritesOperatoires client:load />
+  </main>
+</LeconLayout>

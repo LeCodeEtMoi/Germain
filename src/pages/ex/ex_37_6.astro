@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import PourcentagesUsuels from '@/exercices/college/6eme/Ex_37_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Pourcentages usuels, de tête",
+  description: "50 %, 25 %, 20 %, 10 %, et comment fabriquer les autres",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <PourcentagesUsuels client:load />
+  </main>
+</LeconLayout>

@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ComparerDesFractions from '@/exercices/college/6eme/Ex_26_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Comparer des fractions",
+  description: "Compare à 1, à dénominateur égal, puis à numérateur égal",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ComparerDesFractions client:load />
+  </main>
+</LeconLayout>

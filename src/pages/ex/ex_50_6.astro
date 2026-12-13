@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import SyntheseGestionDeDonnees from '@/exercices/college/6eme/Ex_50_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Un problème en plusieurs étapes",
+  description: "Compléter, convertir, représenter : tout le chapitre réuni",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <SyntheseGestionDeDonnees client:load />
+  </main>
+</LeconLayout>

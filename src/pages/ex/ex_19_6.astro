@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import CriteresDivisibilite from '@/exercices/college/6eme/Ex_19_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Critères de divisibilité",
+  description: "Reconnais les multiples de 2, 3, 5, 9 et 10 sans poser la division",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <CriteresDivisibilite client:load />
+  </main>
+</LeconLayout>

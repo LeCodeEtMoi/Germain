@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import EncadrerUneFraction from '@/exercices/college/6eme/Ex_27_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Encadrer une fraction entre deux entiers",
+  description: "La division euclidienne donne l’entier du dessous et le reste",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <EncadrerUneFraction client:load />
+  </main>
+</LeconLayout>

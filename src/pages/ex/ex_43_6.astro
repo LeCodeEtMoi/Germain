@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import LireUnDiagrammeEnBatons from '@/exercices/college/6eme/Ex_43_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Lire un diagramme en bâtons",
+  description: "Regarde l’échelle avant de compter les carreaux",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <LireUnDiagrammeEnBatons client:load />
+  </main>
+</LeconLayout>

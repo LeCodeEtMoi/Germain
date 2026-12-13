@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import OrdreEtGenerateurs from '@/exercices/superieur/but2/Ex_42_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Ordre d'un élément et générateurs",
+  description: "Les puissances successives, le théorème de Lagrange, et ce qu'engendre un élément",
+  chapitre: "Générateurs et Diffie-Hellman",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <OrdreEtGenerateurs client:load />
+  </main>
+</LeconLayout>

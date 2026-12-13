@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import LireUnDiagrammeCirculaire from '@/exercices/college/6eme/Ex_45_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Lire un diagramme circulaire",
+  description: "Le disque entier vaut le total : chaque secteur en est une fraction",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <LireUnDiagrammeCirculaire client:load />
+  </main>
+</LeconLayout>

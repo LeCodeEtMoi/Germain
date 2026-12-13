@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import CalculAstucieux from '@/exercices/college/6eme/Ex_18_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Calculer astucieusement",
+  description: "Coupe un facteur en deux morceaux faciles et regroupe les produits",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <CalculAstucieux client:load />
+  </main>
+</LeconLayout>

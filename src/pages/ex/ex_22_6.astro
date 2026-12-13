@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import FractionDUneQuantite from '@/exercices/college/6eme/Ex_22_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Prendre une fraction d’une quantité",
+  description: "Divise par le dénominateur, multiplie par le numérateur",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <FractionDUneQuantite client:load />
+  </main>
+</LeconLayout>

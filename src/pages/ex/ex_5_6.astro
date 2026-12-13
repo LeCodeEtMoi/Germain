@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import RangerDecimaux from '@/exercices/college/6eme/Ex_5_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Ranger des nombres décimaux",
+  description: "Range des tailles et des longueurs dans l'ordre croissant, puis décroissant",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <RangerDecimaux client:load />
+  </main>
+</LeconLayout>

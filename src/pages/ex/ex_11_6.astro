@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import AdditionSoustractionDecimaux from '@/exercices/college/6eme/Ex_11_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Additionner et soustraire des décimaux",
+  description: "Pose les opérations en alignant les virgules, puis rends la monnaie",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <AdditionSoustractionDecimaux client:load />
+  </main>
+</LeconLayout>

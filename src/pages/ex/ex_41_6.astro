@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import LireUnTableau from '@/exercices/college/6eme/Ex_41_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Lire un tableau d’effectifs",
+  description: "Total, réponse la plus fréquente, écart entre deux catégories",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <LireUnTableau client:load />
+  </main>
+</LeconLayout>

@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import CalculMentalRaccourcis from '@/exercices/college/6eme/Ex_14_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Multiplier par 0,5 — 0,1 — 0,25",
+  description: "Reconnais la moitié, le dixième et le quart pour calculer de tête",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <CalculMentalRaccourcis client:load />
+  </main>
+</LeconLayout>

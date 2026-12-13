@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import VitesseConstante from '@/exercices/college/6eme/Ex_39_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Vitesse constante",
+  description: "Distance, durée, et conversion des m/min en km/h",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <VitesseConstante client:load />
+  </main>
+</LeconLayout>

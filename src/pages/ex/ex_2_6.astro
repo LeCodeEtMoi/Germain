@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import RangsDecimaux from '@/exercices/college/6eme/Ex_2_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Les rangs d'un nombre décimal",
+  description: "Trouve le chiffre et le nombre de dixièmes ou de centièmes, et la partie entière",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <RangsDecimaux client:load />
+  </main>
+</LeconLayout>

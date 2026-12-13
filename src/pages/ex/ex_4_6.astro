@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ComparerDecimaux from '@/exercices/college/6eme/Ex_4_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Comparer deux nombres décimaux",
+  description: "Compare des temps au centième près et glisse un nombre entre deux valeurs proches",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ComparerDecimaux client:load />
+  </main>
+</LeconLayout>

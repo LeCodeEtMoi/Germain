@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import AppliquerUnPourcentage from '@/exercices/college/6eme/Ex_36_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Appliquer un pourcentage",
+  description: "Un pourcentage est une proportionnalité de coefficient t sur 100",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <AppliquerUnPourcentage client:load />
+  </main>
+</LeconLayout>

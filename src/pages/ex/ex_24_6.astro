@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import SimplifierUneFraction from '@/exercices/college/6eme/Ex_24_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Simplifier une fraction",
+  description: "Rends la fraction irréductible à l’aide des critères de divisibilité",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <SimplifierUneFraction client:load />
+  </main>
+</LeconLayout>

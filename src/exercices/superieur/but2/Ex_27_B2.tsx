@@ -198,10 +198,54 @@ export default function EuclideBezout() {
               <MathTex tex="k" />.
             </li>
             <li>
-              <strong>L'inverse.</strong> On réduit l'identité modulo {n} : le terme{' '}
-              <MathTex tex={`${n}\\,u`} /> disparaît, donc <MathTex tex={`${a} \\times ${parTex(v)} \\equiv 1 \\pmod{${n}}`} />.
-              L'inverse est donc <MathTex tex={`${parTex(v)} \\equiv ${inverse} \\pmod{${n}}`} />. Vérification :{' '}
-              <MathTex tex={`${a} \\times ${inverse} = ${a * inverse} = ${Math.round((a * inverse - 1) / n)} \\times ${n} + 1`} />.
+              <strong>L'inverse, étape 1 : ce qu'on cherche.</strong> On cherche le nombre{' '}
+              <MathTex tex="b" /> tel que <MathTex tex={`${a} \\times b \\equiv 1 \\pmod{${n}}`} />. Trouver
+              l'inverse de {a}, c'est trouver ce <MathTex tex="b" /> : rien d'autre.
+            </li>
+            <li>
+              <strong>Étape 2 : le terme en {n} disparaît.</strong> Dans l'identité de Bézout, le premier terme
+              vaut <MathTex tex={`${n} \\times ${parTex(u)} = ${n * u}`} />. Divisé par {n}, il tombe juste :{' '}
+              <MathTex tex={`${n * u} = ${n} \\times ${parTex(u)} + 0`} />, le reste est <strong>0</strong>. Donc{' '}
+              <MathTex tex={`${n} \\times ${parTex(u)} \\equiv 0 \\pmod{${n}}`} />. En le remplaçant par 0 dans
+              l'identité, il ne reste que :
+              <div className="exercice-formule">
+                <MathTex tex={`${a} \\times ${parTex(v)} \\equiv 1 \\pmod{${n}}`} />
+              </div>
+            </li>
+            <li>
+              <strong>Étape 3 : on compare, et on lit la réponse.</strong> Les deux lignes ont exactement la même
+              forme :
+              <div className="exercice-formule">
+                <MathTex
+                  tex={`\\begin{aligned} ${a} \\times b \\;&\\equiv\\; 1 \\pmod{${n}} \\\\ ${a} \\times ${parTex(v)} \\;&\\equiv\\; 1 \\pmod{${n}} \\end{aligned}`}
+                />
+              </div>
+              En les superposant, on lit directement <MathTex tex={`b = ${v}`} />. L'inverse est le nombre{' '}
+              <em>collé au {a}</em> : ce n'est pas ce qui reste une fois le {a} enlevé, c'est l'autre facteur.
+            </li>
+            <li>
+              <strong>Étape 4 : on change seulement l'écriture.</strong>{' '}
+              {v < 0 ? (
+                <>
+                  <MathTex tex={String(v)} /> est une réponse juste, mais on écrit l'inverse entre 0 et {n - 1}. Or{' '}
+                  <MathTex tex={String(v)} /> et <MathTex tex={String(inverse)} /> sont <strong>le même nombre</strong>{' '}
+                  dans <MathTex tex={`\\mathbb{Z}/${n}\\mathbb{Z}`} />, puisque{' '}
+                  <MathTex tex={`${inverse} - (${v}) = ${n}`} /> et que deux entiers qui diffèrent de {n} sont dans la
+                  même classe. On écrit donc <MathTex tex={`${v} + ${n} = ${inverse}`} /> : ce n'est pas un calcul de
+                  plus, c'est la même réponse écrite autrement.
+                </>
+              ) : (
+                <>
+                  Ici <MathTex tex={String(v)} /> est déjà compris entre 0 et {n - 1} : il n'y a rien à changer,
+                  l'inverse s'écrit <MathTex tex={String(inverse)} />. (Quand le tableau donne un{' '}
+                  <MathTex tex="v" /> négatif, on lui ajoute {n} pour revenir dans cet intervalle.)
+                </>
+              )}
+            </li>
+            <li>
+              <strong>Étape 5 : vérification.</strong>{' '}
+              <MathTex tex={`${a} \\times ${inverse} = ${a * inverse} = ${Math.round((a * inverse - 1) / n)} \\times ${n} + 1`} />{' '}
+              : le reste vaut bien 1. Le {a} n'a jamais disparu — il est là, multiplié par son inverse.
             </li>
           </>
         }

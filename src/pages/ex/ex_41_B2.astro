@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import AttaqueParModuleCommun from '@/exercices/superieur/but2/Ex_41_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Attaque par module commun",
+  description: "Deux exposants publics premiers entre eux suffisent à retrouver le message",
+  chapitre: "Chiffrement RSA",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <AttaqueParModuleCommun client:load />
+  </main>
+</LeconLayout>

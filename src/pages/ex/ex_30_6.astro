@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ProblemeAvecFractions from '@/exercices/college/6eme/Ex_30_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Un problème en plusieurs étapes",
+  description: "Attention : la seconde fraction porte sur le reste, pas sur le total",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ProblemeAvecFractions client:load />
+  </main>
+</LeconLayout>

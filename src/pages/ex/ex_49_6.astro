@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import DuTableauAuPourcentage from '@/exercices/college/6eme/Ex_49_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Du tableau au pourcentage",
+  description: "Convertis des effectifs en parts sur 100, et reviens en arrière",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <DuTableauAuPourcentage client:load />
+  </main>
+</LeconLayout>

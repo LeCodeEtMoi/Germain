@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import MultiplierParDix from '@/exercices/college/6eme/Ex_10_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Multiplier et diviser par 10, 100, 1 000",
+  description: "Déplace la virgule et convertis des longueurs, des masses ou des contenances",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <MultiplierParDix client:load />
+  </main>
+</LeconLayout>

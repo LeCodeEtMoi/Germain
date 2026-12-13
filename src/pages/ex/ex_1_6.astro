@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import LireEcrireEntiers from '@/exercices/college/6eme/Ex_1_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Lire et écrire les nombres entiers",
+  description: "Passe des lettres aux chiffres, et distingue le chiffre des centaines du nombre de centaines",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <LireEcrireEntiers client:load />
+  </main>
+</LeconLayout>

@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import DemiDroiteGraduee from '@/exercices/college/6eme/Ex_8_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Lire une demi-droite graduée",
+  description: "Lis l'abscisse de points placés entre deux graduations",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <DemiDroiteGraduee client:load />
+  </main>
+</LeconLayout>

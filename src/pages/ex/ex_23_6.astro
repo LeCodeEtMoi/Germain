@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import FractionsEgales from '@/exercices/college/6eme/Ex_23_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Fractions égales",
+  description: "Amplifie ou simplifie sans changer la valeur de la fraction",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <FractionsEgales client:load />
+  </main>
+</LeconLayout>

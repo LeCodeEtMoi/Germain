@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import PlacerUnPoint from '@/exercices/college/6eme/Ex_48_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Placer un point dans un repère",
+  description: "Trois sommets d’un rectangle : trouve le quatrième",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <PlacerUnPoint client:load />
+  </main>
+</LeconLayout>

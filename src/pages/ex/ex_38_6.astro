@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import Echelles from '@/exercices/college/6eme/Ex_38_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Les échelles",
+  description: "Du plan vers la réalité, et retour : l’enjeu est dans les unités",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <Echelles client:load />
+  </main>
+</LeconLayout>

@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ConstruireUnDiagramme from '@/exercices/college/6eme/Ex_44_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Construire un diagramme en bâtons",
+  description: "Calcule les hauteurs et choisis une échelle qui tienne sur la feuille",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ConstruireUnDiagramme client:load />
+  </main>
+</LeconLayout>

@@ -16,7 +16,7 @@ const contents = [
   {
     title: '// Exercice',
     description:
-      'Des exercices pour pratiquer et renforcer vos connaissances. La pratique est essentielle pour maîtriser de nouvelles compétences.',
+      'Des exercices pour pratiquer et renforcer vos connaissances. La pratique est essentielle pour acquérir de nouvelles compétences.',
     image: 'Exercise-amico.svg',
     alt: 'Illustration : une personne qui fait des exercices',
     link: `${BASE}exercices`,

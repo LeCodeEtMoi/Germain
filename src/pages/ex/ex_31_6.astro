@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ReconnaitreLaProportionnalite from '@/exercices/college/6eme/Ex_31_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Reconnaître une situation de proportionnalité",
+  description: "Un tableau proportionnel, un autre qui ne l’est presque pas",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ReconnaitreLaProportionnalite client:load />
+  </main>
+</LeconLayout>

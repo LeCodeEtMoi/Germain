@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import CalculerModulo from '@/exercices/superieur/but2/Ex_32_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Calculer avec le modulo",
+  description: "Calcule des restes modulo n, même sur un entier négatif, et reconnais deux entiers congrus",
+  chapitre: "Arithmétique et chiffrement affine",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <CalculerModulo client:load />
+  </main>
+</LeconLayout>

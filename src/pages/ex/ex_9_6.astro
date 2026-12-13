@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import FractionsDecimales from '@/exercices/college/6eme/Ex_9_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Fractions décimales",
+  description: "Passe d'une fraction de dénominateur 10, 100 ou 1 000 à l'écriture décimale, et inversement",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <FractionsDecimales client:load />
+  </main>
+</LeconLayout>

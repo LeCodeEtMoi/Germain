@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import DecomposerDecimal from '@/exercices/college/6eme/Ex_3_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Décomposer un nombre décimal",
+  description: "Décompose en unités, dixièmes et centièmes, puis recompose à partir d'une somme",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <DecomposerDecimal client:load />
+  </main>
+</LeconLayout>

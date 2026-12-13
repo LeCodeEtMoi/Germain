@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import FractionEtDivision from '@/exercices/college/6eme/Ex_29_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "La fraction, résultat d’une division",
+  description: "Partage, écriture décimale et nombre qui multiplié par b donne a",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <FractionEtDivision client:load />
+  </main>
+</LeconLayout>

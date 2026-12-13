@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import LireUnGraphique from '@/exercices/college/6eme/Ex_46_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Lire un graphique cartésien",
+  description: "Température au fil de la journée : valeur, maximum, variation",
+  chapitre: "Gestion de données",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <LireUnGraphique client:load />
+  </main>
+</LeconLayout>

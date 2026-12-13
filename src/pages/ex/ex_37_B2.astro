@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ChoisirUnExposantPublic from '@/exercices/superieur/but2/Ex_37_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Choisir un exposant public valide",
+  description: "Sans pgcd(e, φ(n)) = 1, aucune clé privée n'existe",
+  chapitre: "Chiffrement RSA",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ChoisirUnExposantPublic client:load />
+  </main>
+</LeconLayout>

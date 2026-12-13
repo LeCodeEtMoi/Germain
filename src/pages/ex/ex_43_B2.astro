@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import GroupeNonCyclique from '@/exercices/superieur/but2/Ex_43_B2.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Un groupe qui n'est pas cyclique",
+  description: "Quand aucun élément n'atteint l'ordre φ(n) : le contre-exemple utile",
+  chapitre: "Générateurs et Diffie-Hellman",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <GroupeNonCyclique client:load />
+  </main>
+</LeconLayout>

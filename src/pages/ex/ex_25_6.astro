@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import FractionSurLaDemiDroite from '@/exercices/college/6eme/Ex_25_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Fractions sur une demi-droite graduée",
+  description: "Lis le dénominateur sur la graduation et compte les parts depuis zéro",
+  chapitre: "Fractions",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <FractionSurLaDemiDroite client:load />
+  </main>
+</LeconLayout>

@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import CompleterUnTableau from '@/exercices/college/6eme/Ex_33_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Compléter un tableau de proportionnalité",
+  description: "Multiplier pour descendre, diviser pour remonter",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <CompleterUnTableau client:load />
+  </main>
+</LeconLayout>

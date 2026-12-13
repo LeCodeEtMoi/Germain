@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import PassageParLUnite from '@/exercices/college/6eme/Ex_34_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Le passage par l’unité",
+  description: "Ramène à une seule part, puis multiplie : recettes et prix",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <PassageParLUnite client:load />
+  </main>
+</LeconLayout>

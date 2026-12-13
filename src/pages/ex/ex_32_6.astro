@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import CoefficientDeProportionnalite from '@/exercices/college/6eme/Ex_32_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Le coefficient de proportionnalité",
+  description: "Le trouver, l’appliquer, et faire le chemin inverse",
+  chapitre: "Proportionnalité",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <CoefficientDeProportionnalite client:load />
+  </main>
+</LeconLayout>

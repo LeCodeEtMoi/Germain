@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import EncadrerDecimal from '@/exercices/college/6eme/Ex_6_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Encadrer un nombre décimal",
+  description: "Trouve les deux entiers, puis les deux dixièmes, qui encadrent un nombre",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <EncadrerDecimal client:load />
+  </main>
+</LeconLayout>

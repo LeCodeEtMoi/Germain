@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ArrondirDecimal from '@/exercices/college/6eme/Ex_7_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Arrondir un nombre décimal",
+  description: "Arrondis à l'unité, au dixième et à la centaine",
+  chapitre: "Nombres entiers et décimaux",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ArrondirDecimal client:load />
+  </main>
+</LeconLayout>

@@ -1,0 +1,17 @@
+---
+import LeconLayout from '@/layouts/Exercice.astro';
+import ProblemeQuatreOperations from '@/exercices/college/6eme/Ex_20_6.tsx';
+import '@/styles/exercice.css';
+
+const exerciceMeta = {
+  title: "Un problème en plusieurs étapes",
+  description: "Multiplication, addition, soustraction et division dans un seul budget",
+  chapitre: "Les quatre opérations",
+};
+---
+
+<LeconLayout title={exerciceMeta.description}>
+  <main>
+    <ProblemeQuatreOperations client:load />
+  </main>
+</LeconLayout>
