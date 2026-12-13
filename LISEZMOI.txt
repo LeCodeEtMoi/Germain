@@ -1,0 +1,103 @@
+Correctif : la CI tombe depuis la montée vers Astro 7
+======================================================
+
+LA CAUSE
+--------
+Votre workflow épingle Node 18 :
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+Or toute la chaîne installée par @astrojs/upgrade refuse Node 18 :
+
+      astro 7.5.1            node >= 22.23.4
+      @astrojs/mdx 8.2.0     node >= 22.23.4
+      @astrojs/react 7.1.10  node >= 22.23.4
+      vite 8.4.2             node ^20.19.0 || >= 22.12.0
+      rolldown 1.4.0         node ^20.19.0 || >= 22.12.0
+
+En local vous êtes sur une version récente, donc tout marche. Sur le
+runner, « npm install » se contente d'un avertissement EBADENGINE et
+continue, puis « npm run build » s'exécute sur un Node trop ancien pour
+vite 8 et rolldown 1 : c'est là que ça casse.
+
+Rien à voir avec vos exercices. L'arbre que vous avez poussé se
+construit parfaitement : 190 pages.
+
+
+À COPIER DANS LE PROJET
+-----------------------
+  .github/workflows/deploy.yml   (remplace)
+  package.json                   (remplace)
+  package-lock.json              (remplace)
+
+
+CE QUI CHANGE DANS LE WORKFLOW
+------------------------------
+1. node-version : '18' -> '22'
+   C'est la correction indispensable. '22' installe la dernière 22.x,
+   donc au-dessus du 22.23.4 exigé.
+
+2. actions/checkout@v3 -> v4, actions/setup-node@v3 -> v4,
+   peaceiris/actions-gh-pages@v3 -> v4
+   Les versions v3 tournent sur le runtime node16, que GitHub a mis au
+   rebut. Elles vous auraient lâché tôt ou tard de toute façon.
+
+3. cache: 'npm' ajouté sur setup-node
+   L'installation repart du cache au lieu de retélécharger 450 paquets
+   à chaque push.
+
+4. npm install -> npm ci
+   npm ci installe exactement ce que décrit package-lock.json. Le site
+   déployé devient identique à celui que vous construisez en local, au
+   paquet près. C'est ce changement qui rend le lockfile ci-dessous
+   nécessaire.
+
+5. un bloc permissions: contents: write
+   La publication sur gh-pages a besoin d'écrire. C'était implicite ;
+   désormais c'est écrit, et un changement de réglage par défaut du
+   dépôt ne cassera plus le déploiement.
+
+
+POURQUOI UN NOUVEAU package-lock.json
+-------------------------------------
+Celui que vous avez poussé est désynchronisé de package.json : il lui
+manque esbuild 0.28.2 et ses six binaires de plateforme. Avec
+« npm install » cela passait inaperçu — npm corrigeait silencieusement
+dans le runner. Avec « npm ci » cela échoue net :
+
+      npm error `npm ci` can only install packages when your
+      package.json and package-lock.json are in sync.
+      npm error Missing: esbuild@0.28.2 from lock file
+
+Le lockfile fourni est régénéré et synchronisé (674 paquets au lieu de
+668). Si vous préférez ne pas y toucher, gardez « npm install » dans le
+workflow au lieu de « npm ci » : la seule correction vraiment
+indispensable reste la version de Node.
+
+
+POURQUOI engines DANS package.json
+----------------------------------
+      "engines": { "node": ">=22.23.4" }
+
+La prochaine fois qu'un Node trop ancien sera utilisé — ici, sur une
+autre machine, dans un autre workflow — npm le dira immédiatement, au
+lieu de laisser la panne surgir à la fin du build sans expliquer
+pourquoi.
+
+
+VÉRIFICATIONS
+-------------
+J'ai extrait l'arbre exact de votre commit 7621010, puis rejoué les
+étapes de la CI :
+
+  - npm ci avec le lockfile poussé : échoue (esbuild manquant) ;
+  - npm ci avec le lockfile régénéré : 452 paquets installés ;
+  - npm run build : 190 pages, base /Germain/ correcte, les cinq
+    rubriques d'exercices présentes (6eme, but2, prepa2, terminale) ;
+  - workflow relu : 5 étapes, syntaxe YAML valide.
+
+Les versions de Node exigées ont été lues dans les paquets installés,
+pas de mémoire.
